@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PR/MR Review Agent</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; }
+        .container { max-width: 600px; margin: auto; }
+        textarea { width: 100%; min-height: 200px; }
+        .feedback { background: #f4f4f4; padding: 1em; border-radius: 5px; margin-top: 1em; }
+        .error { color: red; margin-top: 1em; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>PR/MR Review Agent</h1>
+    <form method="post" action="/review">
+        <label for="pr_url">Enter GitHub or GitLab PR/MR URL:</label><br>
+        <input type="text" id="pr_url" name="pr_url" value="{{ pr_url or '' }}" style="width:100%;" required><br><br>
+        <button type="submit">Get AI Review</button>
+    </form>
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    {% if feedback %}
+        <div class="feedback">
+            <h2>AI Feedback</h2>
+            <pre>{{ feedback }}</pre>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
